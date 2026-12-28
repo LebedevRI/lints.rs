@@ -1,0 +1,16 @@
+name: Weekly CI run trigger
+on:
+  schedule:
+    # Monday at 00:17 UTC
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  run-task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - timeout-minutes: 1
+        run: exit 0
